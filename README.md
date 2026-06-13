@@ -17,11 +17,10 @@ claude  ──HTTP──>  proxy.py(:8082)  ──HTTPS──>  api.anthropic.co
 ## 安装
 
 `proxy.py` 和 `view.py` 是**纯标准库,零依赖**,直接 `python3` 跑即可。
-只有 TUI(`tui.py`)需要 [textual]——用项目自带 venv:
+只有 TUI(`tui.py`)需要 [textual]——用 [uv] 管依赖:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+uv sync          # 按 pyproject.toml 建 .venv 并装 textual
 ```
 
 ## 用法
@@ -63,8 +62,8 @@ python3 view.py --schemas logs/xxx.json   # 只 dump 工具 schema(不取消其�
 可展开折叠的三栏 TUI——左=日志文件列表,中=结构树,右=选中节点的全文详情(滚动+换行)。需先 `安装`(见上)。
 
 ```bash
-.venv/bin/python tui.py            # 浏览 logs/
-.venv/bin/python tui.py <dir>      # 指定日志目录
+uv run python tui.py            # 浏览 logs/
+uv run python tui.py <dir>      # 指定日志目录
 ```
 
 键位:`↑/↓` 移动 · `Enter`/`Space` 展开折叠树节点 · `Tab` 切面板 · `j/k` 详情滚动 · `r` 刷新 · `q` 退出。

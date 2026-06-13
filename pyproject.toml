@@ -1,0 +1,9 @@
+[project]
+name = "claude-proxy"
+version = "0.1.0"
+description = "Claude Code 全生命周期抓包工具:ANTHROPIC_BASE_URL 日志代理 + transcript 渲染 + 可折叠 TUI"
+requires-python = ">=3.10"
+dependencies = ["textual>=8.2"]
+
+[tool.uv]
+package = false
